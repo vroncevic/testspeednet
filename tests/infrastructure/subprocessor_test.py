@@ -12,7 +12,8 @@ from __future__ import annotations
 import unittest
 from unittest.mock import Mock
 
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from testspeednet.core.model.speed_test_server import SpeedTestServer
 from testspeednet.core.service.inetwork_speed_tester import INetworkSpeedTester

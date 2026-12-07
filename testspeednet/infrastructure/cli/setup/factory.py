@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     testspeednet is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -45,10 +45,10 @@ from testspeednet.infrastructure.command.history_command_definition import Histo
 from testspeednet.infrastructure.command.history_command_executor import HistoryCommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/testspeednet'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/testspeednet'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/testspeednet/blob/dev/LICENSE'
-__version__ = '2.0.0'
+__version__ = '2.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -88,27 +88,18 @@ class CLIBundleFactory:
         service: IService | None = options.get(CLIBundleKeys.OPTION_SERVICE) if options else None
         parser: IOptionManager | None = options.get(CLIBundleKeys.OPTION_PARSER) if options else None
 
-        speed_def: ICommandDefinition = SpeedCommandDefinition()
-        speed_exec: ICommandExecutor = SpeedCommandExecutor(definition=speed_def)
-        speed_cmd: CommandBundle = CommandBundle(definition=speed_def, executor=speed_exec)
-
-        download_def: ICommandDefinition = DownloadCommandDefinition()
-        download_exec: ICommandExecutor = DownloadCommandExecutor(definition=download_def)
-        download_cmd: CommandBundle = CommandBundle(definition=download_def, executor=download_exec)
-
-        upload_def: ICommandDefinition = UploadCommandDefinition()
-        upload_exec: ICommandExecutor = UploadCommandExecutor(definition=upload_def)
-        upload_cmd: CommandBundle = CommandBundle(definition=upload_def, executor=upload_exec)
-
-        fetch_def: ICommandDefinition = FetchCommandDefinition()
-        fetch_exec: ICommandExecutor = FetchCommandExecutor(definition=fetch_def)
-        fetch_cmd: CommandBundle = CommandBundle(definition=fetch_def, executor=fetch_exec)
-
-        history_def: ICommandDefinition = HistoryCommandDefinition()
-        history_exec: ICommandExecutor = HistoryCommandExecutor(definition=history_def)
-        history_cmd: CommandBundle = CommandBundle(definition=history_def, executor=history_exec)
-
-        commands: list[CommandBundle] = [speed_cmd, download_cmd, upload_cmd, fetch_cmd, history_cmd]
+        command_specs: tuple[tuple[type, type], ...] = (
+            (SpeedCommandDefinition, SpeedCommandExecutor),
+            (DownloadCommandDefinition, DownloadCommandExecutor),
+            (UploadCommandDefinition, UploadCommandExecutor),
+            (FetchCommandDefinition, FetchCommandExecutor),
+            (HistoryCommandDefinition, HistoryCommandExecutor),
+        )
+        commands: list[CommandBundle] = []
+        for def_cls, exec_cls in command_specs:
+            cmd_def: ICommandDefinition = def_cls()
+            cmd_exec: ICommandExecutor = exec_cls(definition=cmd_def)
+            commands.append(CommandBundle(definition=cmd_def, executor=cmd_exec))
 
         return CLIBundleRegistry.create_bundle(
             dependencies=CLIBundleDependencies(service=service, parser=parser, commands=commands)

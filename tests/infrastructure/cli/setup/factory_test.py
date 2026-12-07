@@ -61,7 +61,7 @@ class TestCLIBundleFactory(unittest.TestCase):
             CLIBundleFactory.create_bundle(None)
 
     def test_get_version(self) -> None:
-        self.assertEqual(CLIBundleFactory.get_version(), '2.0.0')
+        self.assertEqual(CLIBundleFactory.get_version(), '2.0.1')
 
 
 if __name__ == '__main__':

@@ -62,7 +62,7 @@ class TestCLIBundleRegistry(unittest.TestCase):
             CLIBundleRegistry.create_bundle({'service': DummyService()})
 
     def test_get_version(self) -> None:
-        self.assertEqual(CLIBundleRegistry.get_version(), '2.0.0')
+        self.assertEqual(CLIBundleRegistry.get_version(), '2.0.1')
 
 
 if __name__ == '__main__':
