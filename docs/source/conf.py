@@ -4,7 +4,7 @@
 Module
     conf.py
 Copyright
-    Copyright (C) 2016 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2016 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     testspeednet is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -28,10 +28,10 @@ from typing import Any, List, Dict, Tuple
 sys.path.insert(0, os.path.abspath('../../'))
 
 project: str = 'testspeednet'
-project_copyright: str = '2026, Vladimir Roncevic <elektron.ronca@gmail.com>'
+project_copyright: str = '2027, Vladimir Roncevic <elektron.ronca@gmail.com>'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '1.0.3'
-release: str = 'https://github.com/vroncevic/testspeednet/releases'
+version: str = '2.0.1'
+release: str = '2.0.1'
 extensions: List[str] = [
     'sphinx.ext.autodoc',
     'sphinx.ext.viewcode',

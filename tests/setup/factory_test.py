@@ -32,7 +32,7 @@ class TestTestSpeedNetBundleFactory(unittest.TestCase):
             TestSpeedNetBundleFactory.create_bundle(opts)
 
     def test_get_version(self) -> None:
-        self.assertEqual(TestSpeedNetBundleFactory.get_version(), '2.0.0')
+        self.assertEqual(TestSpeedNetBundleFactory.get_version(), '2.0.1')
 
 
 if __name__ == '__main__':

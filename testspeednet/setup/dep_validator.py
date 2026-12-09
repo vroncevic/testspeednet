@@ -4,7 +4,7 @@
 Module
     dep_validator.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     testspeednet is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -22,7 +22,8 @@ Info
 from __future__ import annotations
 
 from collections.abc import Mapping
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from ats_utilities.validation.check_type import istype
 from ats_utilities.validation.check_value import not_none
@@ -31,10 +32,10 @@ from testspeednet.setup.dependencies import TestSpeedNetBundleDependencies
 from testspeednet.setup.keys import TestSpeedNetBundleKeys
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/testspeednet'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/testspeednet'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/testspeednet/blob/dev/LICENSE'
-__version__ = '2.0.0'
+__version__ = '2.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'

@@ -81,7 +81,7 @@ class TestTestSpeedNetBundleRegistry(unittest.TestCase):
             TestSpeedNetBundleRegistry.create_bundle({'base': Mock(spec=BaseBundle)})
 
     def test_get_version(self) -> None:
-        self.assertEqual(TestSpeedNetBundleRegistry.get_version(), '2.0.0')
+        self.assertEqual(TestSpeedNetBundleRegistry.get_version(), '2.0.1')
 
 
 if __name__ == '__main__':
